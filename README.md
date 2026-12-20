@@ -1,9 +1,11 @@
 # Power BI ile Türkiye Konut Satış Analizi (TÜİK Verisi)
 
-**Ders:** Sistem Analizi ve Tasarım — Final Uygulaması
-**Hazırlayan:** Gamze Tonbaz (20251129625)
-**Öğretim Elemanı:** Doç. Dr. Abdülkadir Koçer
-**Tarih:** Aralık 2026
+| | |
+|---|---|
+| **Ders** | Sistem Analizi ve Tasarım — Final Uygulaması |
+| **Hazırlayan** | Gamze Tonbaz (20251129625) |
+| **Öğretim Elemanı** | Doç. Dr. Abdülkadir Koçer |
+| **Tarih** | Aralık 2026 |
 
 Bu depo, dönem boyunca araştırdığım **Microsoft Power BI** konusunun uygulamasıdır. TÜİK'in kamuya açık **konut ve iş yeri satış istatistikleri** Excel üzerinden Power BI'a aktarılmış, Power Query ile temizlenmiş, yıldız şema ile modellenmiş, DAX ölçüleriyle hesaplanmış ve üç sayfalık etkileşimli bir rapora dönüştürülmüştür.
 
