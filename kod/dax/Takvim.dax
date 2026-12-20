@@ -1,0 +1,14 @@
+// Hesaplanmış tablo: Modelleme > Yeni tablo
+// Takvim, verideki son ayın sonunda (Ekim 2026) biter. Böylece SAMEPERIODLASTYEAR,
+// eksik olan 2026 yılını 2025'in tamamıyla değil aynı dönemiyle (Ocak–Ekim) karşılaştırır.
+// Oluşturduktan sonra: Tablo araçları > Tarih tablosu olarak işaretle (Date)
+// AyAdi sütunu: Sütun araçları > Sütuna göre sırala > Ay
+
+Takvim =
+ADDCOLUMNS (
+    CALENDAR ( MIN ( Satislar[Tarih] ), EOMONTH ( MAX ( Satislar[Tarih] ), 0 ) ),
+    "Yil", YEAR ( [Date] ),
+    "Ay", MONTH ( [Date] ),
+    "AyAdi", FORMAT ( [Date], "mmm" ),
+    "YilAy", FORMAT ( [Date], "yyyy-mm" )
+)

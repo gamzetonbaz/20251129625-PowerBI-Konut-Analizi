@@ -1,0 +1,36 @@
+// Rapordaki DAX ölçüleri (ana tablo: Satislar)
+// Tüm konut ölçüleri tek bir kırılım (satış durumu) üzerinden tanımlanır; böylece çift sayım olmaz.
+
+// ---- Temel ölçüler ----
+Konut Satışı =
+CALCULATE ( SUM ( Satislar[Adet] ),
+    Satislar[Gosterge] = "Konut",
+    SatisTurleri[Kirilim] = "Satış Durumuna Göre" )
+
+İlk El Satış    = CALCULATE ( SUM ( Satislar[Adet] ), Satislar[Gosterge] = "Konut", SatisTurleri[SatisTuruKod] = "2" )
+İkinci El Satış = CALCULATE ( SUM ( Satislar[Adet] ), Satislar[Gosterge] = "Konut", SatisTurleri[SatisTuruKod] = "3" )
+İpotekli Satış  = CALCULATE ( SUM ( Satislar[Adet] ), Satislar[Gosterge] = "Konut", SatisTurleri[SatisTuruKod] = "1" )
+Diğer Satış     = CALCULATE ( SUM ( Satislar[Adet] ), Satislar[Gosterge] = "Konut", SatisTurleri[SatisTuruKod] = "4" )
+
+İş Yeri Satışı =
+CALCULATE ( SUM ( Satislar[Adet] ),
+    Satislar[Gosterge] = "İş Yeri",
+    SatisTurleri[Kirilim] = "Satış Durumuna Göre" )
+
+// ---- Oranlar ----
+İlk El Payı %   = DIVIDE ( [İlk El Satış], [Konut Satışı] )
+İpotekli Payı % = DIVIDE ( [İpotekli Satış], [Konut Satışı] )
+
+Türkiye Payı % =
+DIVIDE ( [Konut Satışı], CALCULATE ( [Konut Satışı], REMOVEFILTERS ( Iller ) ) )
+
+// ---- Zaman zekâsı ----
+Konut Satışı (Önceki Yıl) =
+CALCULATE ( [Konut Satışı], SAMEPERIODLASTYEAR ( Takvim[Date] ) )
+
+Yıllık Değişim % =
+DIVIDE ( [Konut Satışı] - [Konut Satışı (Önceki Yıl)], [Konut Satışı (Önceki Yıl)] )
+
+// ---- Mevsimsellik ----
+Aylık Ortalama Satış =
+AVERAGEX ( VALUES ( Takvim[Yil] ), [Konut Satışı] )
